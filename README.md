@@ -1,11 +1,11 @@
 # Car Semantic Segmentation Web App (Multi-Model & Uncertainty Mapping)
 
-This repository contains a full-stack Deep Learning and Computer Vision application focused on multi-class car semantic segmentation. 
+This repository contains a Computer Vision application focused on car semantic segmentation. 
 
-Instead of just outputting standard pixel predictions, this interactive web dashboard evaluates model confidence by mapping **predictive entropy** and **boundary uncertainty**. The application allows users to upload a road scene image, select a trained deep learning model, and deeply analyze where the neural network feels confident or experiences ambiguity.
+Not just pixel-level predictions, but also the model's level of confidence (**predictive entropy**, **uncertainty at the boundaries**). The user uploads an image, selects a trained model, and performs an in-depth analysis of the points where the network expresses certainty—or, conversely, encounters ambiguity.
 
 ## 📊 Visual Comparison: DeepLab vs. MIT
-To demonstrate model behaviors and how uncertainty shifts across different architectures, here is the visual output of the application processing the same car sample:
+Example of model behaviors:
 
 ### 1. DeepLab Architecture Output
 ![DeepLab Segmentation and Uncertainty Results](images/training/deeplab-infer.png)
@@ -14,14 +14,14 @@ To demonstrate model behaviors and how uncertainty shifts across different archi
 ![MIT Segmentation and Uncertainty Results](images/training/mit-infer.png)
 
 ## 📊 Dataset Analysis & Training Performance
-To ensure a robust training process, comprehensive exploratory data analysis (EDA) and performance tracking were conducted:
+Two preliminary tasks:
 
-### 1. Class Distribution
-An analysis of the dataset's class pixel distribution to understand balance across car body, wheels, windows, and background.
-![Dataset Class Distribution](images/dataset-distribution.png)
+### 1. Class distribution
+Analysis of the pixel distribution for each class, to evaluate the balance between vehicle body, wheels, windows, and background.
+![Class distribution in the dataset](images/dataset-distribution.png)
 
-### 2. Training Metrics & Weight Analysis
-Tracking network convergence and model weight distributions across training iterations.
+### 2. Training metrics and weight analysis
+Monitoring of network convergence and the distribution of model weights during training.
 ![Model Weight Metrics](images/weight-heatmap.png)
 
 
@@ -70,7 +70,7 @@ Tracking network convergence and model weight distributions across training iter
 ```
 
 ## How It Works (Brief Overview)
-The backend processes the uploaded image through the selected PyTorch weights. Beside computing the standard argmax to isolate classes (body, wheels, windows), the system evaluates the raw probability distributions across pixels. This allows the framework to extract mathematical entropy and variance, exposing the network's internal uncertainty maps before rendering them to the frontend dashboard.
+Image processing. Calculation of the standard argmax to isolate classes (bodywork, wheels, windows); evaluation of raw probability distributions for each pixel (mathematical entropy and variance for uncertainty maps).
 
 ## License
 This project is licensed under the MIT License - see the LICENSE file for details.
